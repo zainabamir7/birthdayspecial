@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 Happy Birthday, Love! 💖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(145deg, #ffe9f4 0%, #ffd9e8 100%);
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 245, 248, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 60px 60px 40px 40px;
+            box-shadow: 0 30px 50px rgba(255, 100, 150, 0.25), 0 10px 20px rgba(255, 80, 120, 0.15);
+            padding: 40px 35px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            border: 2px solid #fff6f9;
+        }
+
+        .page { display: block; }
+        .hidden { display: none !important; }
+
+        /* ---------- LOGIN PAGE ---------- */
+        .login-title {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #b3416b;
+            text-shadow: 4px 4px 0 #ffd1dc;
+            margin-bottom: 8px;
+        }
+
+        .login-sub {
+            font-size: 1.1rem;
+            color: #9f5b74;
+            background: #ffecf1;
+            display: inline-block;
+            padding: 6px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            border: 1px solid #ffb7c9;
+        }
+
+        .question-box {
+            background: #fff9fb;
+            border-radius: 48px;
+            padding: 28px 20px 20px;
+            box-shadow: inset 0 2px 8px rgba(255, 150, 180, 0.2), 0 12px 20px -10px #ffb0c7;
+            border: 1px solid #ffdae5;
+        }
+
+        .question-text {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #881f4b;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .question-text span {
+            background: #ffdce8;
+            padding: 0 14px;
+            border-radius: 60px;
+            font-size: 1.8rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            margin-top: 6px;
+        }
+
+        .input-group input {
+            width: 85%;
+            padding: 16px 22px;
+            border: 2px solid #ffb7cb;
+            border-radius: 80px;
+            font-size: 1.1rem;
+            background: white;
+            outline: none;
+            text-align: center;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            color: #2f1a24;
+        }
+
+        .input-group input:focus {
+            border-color: #e85685;
+            box-shadow: 0 0 0 6px #ffd1df;
+        }
+
+        .input-group input::placeholder {
+            color: #c28b9c;
+            font-weight: 400;
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            background: #ff8eb0;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 80px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #b14768, 0 10px 25px #ff90b3;
+            width: fit-content;
+            margin: 10px auto 0;
+            border: 2px solid #fff0f5;
+            transition: 0.2s;
+        }
+
+        .btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #b14768;
+        }
+
+        .btn:hover {
+            background: #ff7aa1;
+            transform: scale(1.02);
+        }
+
+        .error-msg {
+            color: #c73b5e;
+            background: #ffe0e8;
+            border-radius: 80px;
+            padding: 8px 18px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-top: 18px;
+            display: inline-block;
+            border: 1px solid #ffb3c6;
+        }
+
+        /* ---------- GALLERY PAGE ---------- */
+        .gallery-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #a1345a;
+            text-shadow: 4px 4px 0 #ffc1d4;
+            margin-bottom: 6px;
+        }
+
+        .gallery-sub {
+            font-size: 1.3rem;
+            background: #ffdbe9;
+            display: inline-block;
+            padding: 4px 28px;
+            border-radius: 60px;
+            color: #631f38;
+            font-weight: 600;
+            border: 1px solid #faaec6;
+            margin-bottom: 20px;
+        }
+
+        .cute-pic-frame {
+            background: #ffffffd9;
+            border-radius: 120px 120px 40px 40px;
+            padding: 25px 20px 20px;
+            margin: 5px 0 25px;
+            box-shadow: 0 12px 28px #ffb7cd6b;
+            border: 3px solid #fff2f7;
+        }
+
+        .cute-pic-frame img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 80px 80px 30px 30px;
+            box-shadow: 0 16px 30px #ff809e6b;
+            border: 4px solid white;
+            background: #fbdae6;
+        }
+
+        .birthday-message {
+            background: #ffecf2;
+            border-radius: 80px;
+            padding: 18px 20px;
+            border: 2px dashed #e85a83;
+            margin: 18px 0 20px;
+        }
+
+        .birthday-message p {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #551f35;
+            line-height: 1.6;
+        }
+
+        .birthday-message .big-heart {
+            display: inline-block;
+            font-size: 2.5rem;
+            animation: pulse 1.2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.2); text-shadow: 0 0 15px #ff4d7a; }
+        }
+
+        .emoji-rain {
+            font-size: 2.8rem;
+            letter-spacing: 8px;
+            margin: 8px 0 12px;
+        }
+
+        .footer-note {
+            font-size: 1rem;
+            color: #b35f7a;
+            background: #ffeef4;
+            padding: 6px 12px;
+            border-radius: 60px;
+            display: inline-block;
+            border: 1px solid #ffb7cb;
+            font-weight: 500;
+            margin-top: 6px;
+        }
+
+        .btn-logout {
+            background: #d889a1;
+            box-shadow: 0 6px 0 #9b5a70;
+            font-size: 1.1rem;
+            padding: 12px 28px;
+            margin-top: 6px;
+        }
+
+        .btn-logout:active {
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 #9b5a70;
+        }
+
+        /* ---------- AUDIO SECTION ---------- */
+        .audio-section {
+            background: #ffecf2;
+            border-radius: 60px;
+            padding: 15px;
+            margin: 15px 0 20px;
+            border: 2px solid #ffb7cb;
+        }
+
+        .listen-btn {
+            display: inline-block;
+            background: #ff8eb0;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 80px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #b14768;
+            transition: 0.2s;
+            border: 2px solid #fff0f5;
+            margin: 5px 0;
+            text-decoration: none;
+        }
+
+        .listen-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b14768;
+        }
+
+        .listen-btn:hover {
+            background: #ff7aa1;
+            transform: scale(1.02);
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 25px 16px; border-radius: 40px; }
+            .login-title { font-size: 2rem; }
+            .gallery-title { font-size: 2.1rem; }
+            .input-group input { width: 95%; }
+            .cute-pic-frame img { max-width: 220px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="appContainer">
+    <!-- ========== LOGIN PAGE ========== -->
+    <div id="loginPage" class="page">
+        <div class="login-title">💘 hey babe</div>
+        <div class="login-sub">answer these cutie questions</div>
+
+        <div class="question-box">
+            <div class="question-text">
+                <span>🌸</span> Do you love me?
+            </div>
+            <div class="input-group">
+                <input type="text" id="answer1" placeholder="e.g. yes or obv yes?" autocomplete="off">
+            </div>
+
+            <div class="question-text" style="margin-top: 24px;">
+                <span>🐾</span> When we talked for the first time?
+            </div>
+            <div class="input-group">
+                <input type="text" id="answer2" placeholder="e.g. 28th December" autocomplete="off">
+            </div>
+
+            <button class="btn" id="loginBtn">✨ let me in ✨</button>
+            <div id="loginError" class="error-msg hidden">🙈 try again, sweetie!</div>
+        </div>
+        <div style="margin-top: 18px; font-size: 1rem; color: #ac6b81;">💕 (hint: i love you + cute things)</div>
+    </div>
+
+    <!-- ========== GALLERY / BIRTHDAY PAGE ========== -->
+    <div id="galleryPage" class="page hidden">
+        <div class="gallery-title">🎈 happy birthday, love! 🎈</div>
+        <div class="gallery-sub">my favourite human ✨</div>
+
+        <div class="cute-pic-frame">
+            <img src="https://i.ibb.co/xt1k0ZqD/30985c00-ba22-44ac-833f-17c5bddba41d.jpg" alt="Happy Birthday, my love!">
+            <div style="margin-top: 12px; font-size: 1.2rem; font-weight: 600; color: #b3416b;">
+                📸 that's my handsome man
+            </div>
+        </div>
+
+        <!-- ========== AUDIO SECTION - OPENS IN NEW TAB ========== -->
+        <div class="audio-section">
+            <div style="font-size: 1.1rem; font-weight: 600; color: #b3416b; margin-bottom: 8px;">
+                🎵 a special song for you 🎵
+            </div>
+            
+            <a href="https://voca.ro/1oGzxFwhIhHR" target="_blank" class="listen-btn">
+                🎵 Listen Here
+            </a>
+            
+            <div style="font-size: 0.9rem; color: #9f5b74; margin-top: 8px;">
+                💕 recorded just for you 💕
+            </div>
+        </div>
+
+        <div class="birthday-message">
+            <p>
+                <span class="big-heart">💖</span> 
+                you make my world brighter, 
+                <br>every day with you is a party 🥳 
+                <br><span style="font-size: 1.6rem;">🎂🎁🎈</span>
+                <br> i love you to the moon and back 
+                <span class="big-heart">💖</span>
+            </p>
+        </div>
+
+        <div class="emoji-rain">
+            🎉 🥳 💕 🐻 🌸 ✨ 🍰 💫
+        </div>
+
+        <div style="margin: 8px 0 18px;">
+            <span style="background: #ffd9e6; padding: 6px 24px; border-radius: 60px; font-weight: 600; color: #7f314b;">
+                ⭐ you're my favourite person ⭐
+            </span>
+        </div>
+
+        <button class="btn btn-logout" id="logoutBtn">💌 back to login</button>
+        <div class="footer-note">made with all my love ❤️‍🔥</div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const loginPage = document.getElementById('loginPage');
+        const galleryPage = document.getElementById('galleryPage');
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const errorMsg = document.getElementById('loginError');
+        const answer1 = document.getElementById('answer1');
+        const answer2 = document.getElementById('answer2');
+
+        // Valid answers
+        const VALID_ANSWERS = [
+            { q1: 'obv yes', q2: '28 dec' },
+            { q1: 'obv yes', q2: '28th december' },
+            { q1: 'obv yes', q2: '28th December' },
+            { q1: 'yes', q2: '28 dec' },
+            { q1: 'yes', q2: '28th december' },
+            { q1: 'yes', q2: '28th December' },
+            { q1: 'obv yes', q2: 'dec 28' },
+            { q1: 'yes', q2: 'dec 28' },
+        ];
+
+        function cleanInput(str) {
+            return str.toLowerCase().trim().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ');
+        }
+
+        function isAnswerValid(ans1, ans2) {
+            const c1 = cleanInput(ans1);
+            const c2 = cleanInput(ans2);
+            if (c1 === '' || c2 === '') return false;
+
+            for (let pair of VALID_ANSWERS) {
+                const p1 = cleanInput(pair.q1);
+                const p2 = cleanInput(pair.q2);
+                if (c1 === p1 && c2 === p2) return true;
+            }
+
+            const hasYes = c1.includes('yes') || c1.includes('obv') || c1.includes('obviously');
+            const hasDate = c2.includes('dec') || c2.includes('december') || c2.includes('28') || c2.includes('28th');
+            return hasYes && hasDate;
+        }
+
+        function handleLogin() {
+            const a1 = answer1.value.trim();
+            const a2 = answer2.value.trim();
+
+            if (isAnswerValid(a1, a2)) {
+                loginPage.classList.add('hidden');
+                galleryPage.classList.remove('hidden');
+                errorMsg.classList.add('hidden');
+                answer1.value = '';
+                answer2.value = '';
+            } else {
+                errorMsg.classList.remove('hidden');
+                errorMsg.style.transform = 'scale(1.02)';
+                setTimeout(() => errorMsg.style.transform = 'scale(1)', 150);
+                answer1.style.borderColor = '#e85a83';
+                answer2.style.borderColor = '#e85a83';
+                setTimeout(() => {
+                    answer1.style.borderColor = '#ffb7cb';
+                    answer2.style.borderColor = '#ffb7cb';
+                }, 800);
+            }
+        }
+
+        function handleLogout() {
+            galleryPage.classList.add('hidden');
+            loginPage.classList.remove('hidden');
+            errorMsg.classList.add('hidden');
+            answer1.value = '';
+            answer2.value = '';
+            answer1.style.borderColor = '#ffb7cb';
+            answer2.style.borderColor = '#ffb7cb';
+        }
+
+        // Event listeners
+        loginBtn.addEventListener('click', handleLogin);
+        logoutBtn.addEventListener('click', handleLogout);
+
+        answer1.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleLogin();
+        });
+        answer2.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleLogin();
+        });
+
+        errorMsg.addEventListener('click', () => {
+            errorMsg.classList.add('hidden');
+        });
+
+        // Image fallback
+        const img = document.querySelector('.cute-pic-frame img');
+        if (img) {
+            img.onerror = function() {
+                this.src = 'https://i.pravatar.cc/400?img=12';
+                this.alt = 'Cute boyfriend picture';
+            };
+        }
+
+        console.log('💖 Happy Birthday, love! 💖');
+        console.log('🎵 Click "Listen Here" to hear your surprise!');
+    })();
+</script>
+
+</body>
+</html>
